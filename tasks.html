@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+<style>
+
+body{
+  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  background-color:#ececec;
+}
+
+.sidebar{
+  height:100%;
+  width:185px;
+  position:fixed;
+  z-index:1;
+  top:0;
+  left:0;
+  background-color:#003a8f;
+  overflow-x:hidden;
+  padding-top:15px;
+  text-align:center;
+}
+
+.sidebar img{
+  width:90px;
+  margin-bottom:10px;
+}
+
+.sidebar a{
+  padding:10px;
+  text-decoration:none;
+  font-size:18px;
+  color:white;
+  display:block;
+  transition:0.3s;
+}
+
+.sidebar a:hover{
+  color:#ffc72c;
+  transform: scale(1.05);
+}
+
+.main{
+  margin-left:185px;
+  padding:18px;
+}
+
+.text{
+  background-color:#dcdcdc;
+  padding:20px;
+  border-radius:3px;
+}
+
+.text h1{
+  color:#003a8f;
+}
+
+.activities{
+  padding-top:30px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:35px;
+}
+
+.activity{
+  width:380px;
+  background-color:#e8d0aa;
+  box-shadow:6px 7px #8b8b8b;
+  transition:transform .3s;
+  position:relative;
+}
+
+.activity:hover{
+  transform:scale(1.03);
+}
+
+.sidecolor{
+  width:55px;
+  height:100%;
+  position:absolute;
+  left:0;
+  top:0;
+}
+
+.red{
+  background-color:#b22d4c;
+}
+
+.blue{
+  background-color:#193d66;
+}
+
+.green{
+  background-color:#7fb96a;
+}
+
+.orange{
+  background-color:#eb9834;
+}
+
+.content{
+  padding:25px 25px 25px 80px;
+}
+
+.content h2{
+  margin-top:10px;
+  font-size:38px;
+}
+
+.content p{
+  font-size:22px;
+}
+
+.content button{
+  background-color:#003a8f;
+  color:white;
+  border:none;
+  padding:12px 20px;
+  border-radius:5px;
+  font-size:18px;
+  transition:0.3s;
+}
+
+.content button:hover{
+  background-color:#ffc72c;
+  color:#003a8f;
+}
+
+footer{
+  background-color:#dcdcdc;
+  color:#003a8f;
+  text-align:center;
+  margin-top:40px;
+  padding:10px;
+}
+
+button{
+  padding: 5px;
+  background-color: #2c5eaa;
+  color:rgb(255, 255, 255);
+  border-radius: 5px;
+  border-style: none;
+  transition: transform .3s;
+}
+button:hover{
+  background-color:#ffc72c;
+  color:rgb(172, 0, 0);
+  transform: scale(1.05);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+  <img src="obbutterfly.png">
+
+  <a href="dashboard.html">Dashboard</a>
+  <a href="notebooks.html">Notebooks</a>
+  <a href="tasks.html">Tasks</a>
+  <a href="profile.html">Profile</a>
+  <button onclick="logout()">Log out</button>
+
+</div>
+
+<div class="main">
+
+  <div class="text">
+    <h1>TASKS</h1>
+    <p>Select an activity.</p>
+  </div>
+
+  <div class="activities">
+
+    <div class="activity">
+
+      <div class="sidecolor red"></div>
+
+      <div class="content">
+        <h2>English</h2>
+
+        <p>Essay Activity</p>
+
+        <p>Available at 5:00 PM</p>
+
+        <button onclick="openTask(17)">
+          Open Activity
+        </button>
+      </div>
+
+    </div>
+
+    <div class="activity">
+
+      <div class="sidecolor blue"></div>
+
+      <div class="content">
+        <h2>Mathematics</h2>
+
+        <p>Quiz #4</p>
+
+        <p>Available at 3:00 PM</p>
+
+        <button onclick="openTask(15)">
+          Open Activity
+        </button>
+      </div>
+
+    </div>
+
+    <div class="activity">
+
+      <div class="sidecolor green"></div>
+
+      <div class="content">
+        <h2>Science</h2>
+
+        <p>Lab Report</p>
+
+        <p>Available at 1:00 PM</p>
+
+        <button onclick="openTask(13)">
+          Open Activity
+        </button>
+      </div>
+
+    </div>
+
+    <div class="activity">
+
+      <div class="sidecolor orange"></div>
+
+      <div class="content">
+        <h2>Filipino</h2>
+
+        <p>Reflection Paper</p>
+
+        <p>Available at 6:00 PM</p>
+
+        <button onclick="openTask(18)">
+          Open Activity
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+<footer>Group 4 | Benipayo | 9-Emerald AY2526</footer>
+
+</div>
+
+<script>
+
+function openTask(taskHour){
+
+  let currentTime = new Date();
+
+  let currentHour = currentTime.getHours();
+
+  if(currentHour >= taskHour){
+
+    alert("Activity opened successfully");
+
+  }
+
+  else{
+
+    alert("Activity unavailable");
+
+  }
+
+}
+
+function logout() {
+    var answer = confirm("Are you sure you want to log out?");
+    
+    if (answer == true) {
+        window.location = "index.html";
+    }
+}
+
+
+</script>
+
+
+</body>
+</html>
+
